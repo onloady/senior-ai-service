@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>프리미엄 스마트 키오스크</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- 배경 애니메이션 요소 -->
+        <div class="bg-gradient"></div>
+        <div class="bg-circles">
+            <div class="circle circle-1"></div>
+            <div class="circle circle-2"></div>
+            <div class="circle circle-3"></div>
+        </div>
+
+        <main class="kiosk-container">
+            <!-- 상단 바 -->
+            <header class="top-bar">
+                <div class="logo">
+                    <i class="fas fa-microchip"></i>
+                    <span>Antigravity Kiosk</span>
+                </div>
+                <div class="status-items">
+                    <div class="time-box">
+                        <i class="far fa-clock"></i>
+                        <span id="current-time">14:30:45</span>
+                    </div>
+                    <div class="lang-selector">
+                        <button class="active">KO</button>
+                        <button>EN</button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 메인 컨텐츠 영역 -->
+            <section id="screen-content" class="content-area">
+                <!-- 메인 서비스 선택 화면 -->
+                <div id="service-screen" class="screen visible">
+                    <div class="screen-header">
+                        <h2 class="screen-title">서비스를 선택해주세요</h2>
+                        <p class="screen-subtitle">무엇을 도와드릴까요?</p>
+                    </div>
+                    <div class="service-grid">
+                        <button class="service-card" data-service="ktx">
+                            <div class="icon-box"><i class="fas fa-train"></i></div>
+                            <div class="text-box">
+                                <h3>KTX 예매</h3>
+                                <p>빠르고 편한 기차 여행</p>
+                            </div>
+                            <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+                        </button>
+                        <button class="service-card" data-service="food">
+                            <div class="icon-box"><i class="fas fa-utensils"></i></div>
+                            <div class="text-box">
+                                <h3>푸드 코트</h3>
+                                <p>맛있는 식사 주문하기</p>
+                            </div>
+                            <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+                        </button>
+                        <button class="service-card" data-service="sports">
+                            <div class="icon-box"><i class="fas fa-ticket-alt"></i></div>
+                            <div class="text-box">
+                                <h3>경기 예매</h3>
+                                <p>스포츠 경기 예매 및 확인</p>
+                            </div>
+                            <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+                        </button>
+                        <button class="service-card" data-service="ai-guide">
+                            <div class="icon-box"><i class="fas fa-robot"></i></div>
+                            <div class="text-box">
+                                <h3>AI 디지털 가이드</h3>
+                                <p>디지털 기기 사용법 도우미</p>
+                            </div>
+                            <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KTX 예매 화면 (예시) -->
+                <div id="ktx-screen" class="screen">
+                    <div class="screen-header">
+                        <h2 class="screen-title"><i class="fas fa-train"></i> KTX 예매</h2>
+                        <p class="screen-subtitle">목적지와 시간을 선택하세요</p>
+                    </div>
+                    <div class="placeholder-content">
+                        <div class="loading-animation"></div>
+                        <p>KTX 예매 모듈을 로드 중입니다...</p>
+                    </div>
+                </div>
+
+                <!-- 푸드 코트 화면 (예시) -->
+                <div id="food-screen" class="screen">
+                    <div class="screen-header">
+                        <h2 class="screen-title"><i class="fas fa-utensils"></i> 푸드 코트</h2>
+                        <p class="screen-subtitle">오늘의 추천 메뉴를 확인하세요</p>
+                    </div>
+                    <div class="placeholder-content">
+                        <p>푸드 코트 메뉴 준비 중...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 하단 네비게이션 바 -->
+            <footer class="bottom-bar">
+                <button class="nav-btn prev-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>이전</span>
+                </button>
+                <button class="nav-btn home-btn">
+                    <div class="home-icon-bg">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <span>홈으로</span>
+                </button>
+                <button class="nav-btn help-btn">
+                    <i class="fas fa-question-circle"></i>
+                    <span>도움말</span>
+                </button>
+            </footer>
+        </main>
+    </div>
+    <!-- AI 도우미 안내 팝업 -->
+    <div id="ai-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-icon"><i class="fas fa-exclamation-circle"></i></div>
+            <h3>시스템 안내</h3>
+            <p id="modal-message"></p>
+            <button class="modal-close-btn">확인</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
