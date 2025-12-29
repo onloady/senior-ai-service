@@ -4,53 +4,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>프리미엄 스마트 키오스크</title>
+    <title>스마트 키오스크</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body>
     <div id="app">
-        <!-- 배경 애니메이션 요소 -->
+        <!-- 배경 장식 -->
         <div class="bg-gradient"></div>
         <div class="bg-circles">
             <div class="circle circle-1"></div>
             <div class="circle circle-2"></div>
-            <div class="circle circle-3"></div>
         </div>
 
+        <!-- 메인 컨테이너 -->
         <main class="kiosk-container">
             <!-- 상단 바 -->
             <header class="top-bar">
                 <div class="logo">
-                    <i class="fas fa-microchip"></i>
-                    <span>Antigravity Kiosk</span>
                 </div>
                 <div class="status-items">
-                    <div class="time-box">
-                        <i class="far fa-clock"></i>
-                        <span id="current-time">14:30:45</span>
-                    </div>
+                    <span id="current-time">00:00:00</span>
                     <div class="lang-selector">
-                        <button class="active">KO</button>
-                        <button>EN</button>
+                        <span class="active">KO</span>
+                        <span>EN</span>
                     </div>
                 </div>
             </header>
 
-            <!-- 메인 컨텐츠 영역 -->
+            <!-- 화면 컨텐츠 영역 -->
             <section id="screen-content" class="content-area">
-                <!-- 메인 서비스 선택 화면 -->
+                <!-- 서비스 선택 화면 -->
                 <div id="service-screen" class="screen visible">
-                    <div class="screen-header">
-                        <h2 class="screen-title">서비스를 선택해주세요</h2>
-                        <p class="screen-subtitle">무엇을 도와드릴까요?</p>
-                    </div>
+                    <h2 class="screen-title">서비스 선택</h2>
                     <div class="service-grid">
                         <button class="service-card" data-service="ktx">
                             <div class="icon-box"><i class="fas fa-train"></i></div>
@@ -58,88 +49,299 @@
                                 <h3>KTX 예매</h3>
                                 <p>빠르고 편한 기차 여행</p>
                             </div>
-                            <div class="arrow"><i class="fas fa-chevron-right"></i></div>
                         </button>
                         <button class="service-card" data-service="food">
                             <div class="icon-box"><i class="fas fa-utensils"></i></div>
                             <div class="text-box">
                                 <h3>푸드 코트</h3>
-                                <p>맛있는 식사 주문하기</p>
+                                <p>다양하고 맛있는 식사 메뉴</p>
                             </div>
-                            <div class="arrow"><i class="fas fa-chevron-right"></i></div>
                         </button>
                         <button class="service-card" data-service="sports">
                             <div class="icon-box"><i class="fas fa-ticket-alt"></i></div>
                             <div class="text-box">
                                 <h3>경기 예매</h3>
-                                <p>스포츠 경기 예매 및 확인</p>
+                                <p>박진감 넘치는 스포츠 경기</p>
                             </div>
-                            <div class="arrow"><i class="fas fa-chevron-right"></i></div>
                         </button>
                         <button class="service-card" data-service="ai-guide">
                             <div class="icon-box"><i class="fas fa-robot"></i></div>
                             <div class="text-box">
                                 <h3>AI 디지털 가이드</h3>
-                                <p>디지털 기기 사용법 도우미</p>
+                                <p>앱 사용법 및 디지털 궁금증 해결</p>
                             </div>
-                            <div class="arrow"><i class="fas fa-chevron-right"></i></div>
                         </button>
                     </div>
                 </div>
 
-                <!-- KTX 예매 화면 (예시) -->
+                <!-- KTX 상세 선택 화면 (예매 시뮬레이션) -->
                 <div id="ktx-screen" class="screen">
-                    <div class="screen-header">
-                        <h2 class="screen-title"><i class="fas fa-train"></i> KTX 예매</h2>
-                        <p class="screen-subtitle">목적지와 시간을 선택하세요</p>
+                    <div class="nav-header">
+                        <button class="back-btn"><i class="fas fa-chevron-left"></i> 이전</button>
+                        <h2>KTX 예매 시뮬레이션</h2>
                     </div>
-                    <div class="placeholder-content">
-                        <div class="loading-animation"></div>
-                        <p>KTX 예매 모듈을 로드 중입니다...</p>
+                    <div class="booking-flow">
+                        <div class="step active">01 노선선택</div>
+                        <div class="step">02 좌석선택</div>
+                        <div class="step">03 결제</div>
+                    </div>
+                    <div class="ktx-selection-form">
+                        <div class="form-group">
+                            <label>출발역</label>
+                            <div class="station-select">서울</div>
+                        </div>
+                        <div class="transfer-icon"><i class="fas fa-exchange-alt"></i></div>
+                        <div class="form-group">
+                            <label>도착역</label>
+                            <div class="station-select">부산</div>
+                        </div>
+                        <div class="form-group date-picker">
+                            <label>날짜</label>
+                            <div class="date-select">2025년 12월 29일</div>
+                        </div>
+                        <button id="search-ktx" class="action-btn">열차 조회하기</button>
                     </div>
                 </div>
 
-                <!-- 푸드 코트 화면 (예시) -->
-                <div id="food-screen" class="screen">
-                    <div class="screen-header">
-                        <h2 class="screen-title"><i class="fas fa-utensils"></i> 푸드 코트</h2>
-                        <p class="screen-subtitle">오늘의 추천 메뉴를 확인하세요</p>
+                <!-- 경기 예매 화면 -->
+                <div id="sports-screen" class="screen">
+                    <div class="nav-header">
+                        <button class="back-btn-sports"><i class="fas fa-chevron-left"></i> 이전</button>
+                        <h2>스포츠 경기 예매</h2>
                     </div>
-                    <div class="placeholder-content">
-                        <p>푸드 코트 메뉴 준비 중...</p>
+                    <div class="sports-layout">
+                        <div class="match-list" id="match-list-container">
+                            <!-- JS에서 동적 생성 -->
+                        </div>
+                        <div class="zone-selection" id="zone-selection-container" style="display:none">
+                            <h3>구역 선택</h3>
+                            <div class="zone-grid">
+                                <div class="zone-item" data-zone="VIP석" data-price="50000">VIP석 (50,000원)</div>
+                                <div class="zone-item" data-zone="S석" data-price="30000">S석 (30,000원)</div>
+                                <div class="zone-item" data-zone="A석" data-price="20000">A석 (20,000원)</div>
+                                <div class="zone-item" data-zone="일반석" data-price="15000">일반석 (15,000원)</div>
+                            </div>
+                            <button id="confirm-sports-btn" class="action-btn" disabled>예매 확정</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 푸드 코트 화면 -->
+                <div id="food-screen" class="screen">
+                    <div class="nav-header">
+                        <button class="back-btn-food"><i class="fas fa-chevron-left"></i> 이전</button>
+                        <h2>푸드 코트 주문</h2>
+                    </div>
+                    <div class="food-layout">
+                        <!-- 카테고리 사이드바 -->
+                        <aside class="food-categories">
+                            <div class="category-item active" data-cat="all">전체메뉴</div>
+                            <div class="category-item" data-cat="korean">한식</div>
+                            <div class="category-item" data-cat="western">양식/일식</div>
+                            <div class="category-item" data-cat="drink">카페/음료</div>
+                        </aside>
+
+                        <!-- 메뉴 리스트 -->
+                        <div class="menu-container">
+                            <div class="menu-grid" id="food-menu-grid">
+                                <!-- JS에서 동적 생성 -->
+                            </div>
+                        </div>
+
+                        <!-- 장바구니/주문 바 -->
+                        <div class="cart-container">
+                            <div class="cart-header">
+                                <span>장바구니</span>
+                                <span id="cart-count">0개</span>
+                            </div>
+                            <div class="cart-items" id="cart-items-list">
+                                <!-- 장바구니 아이템 -->
+                            </div>
+                            <div class="cart-footer">
+                                <div class="total-price">총 결제금액: <span id="cart-total">0원</span></div>
+                                <button id="order-food-btn" class="action-btn" disabled>주문하기</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI 디지털 가이드 화면 -->
+                <div id="ai-guide-screen" class="screen">
+                    <div class="nav-header">
+                        <button class="back-btn-ai"><i class="fas fa-chevron-left"></i> 이전</button>
+                        <h2>AI 디지털 가이드</h2>
+                    </div>
+                    <div class="ai-layout">
+                        <!-- 채팅 영역 -->
+                        <div class="chat-container">
+                            <div class="chat-messages" id="chat-messages">
+                                <div class="message ai-msg">
+                                    <div class="msg-content">
+                                        안녕하세요! 궁금하신 앱 사용법이나 디지털 기기 조작법을 물어보세요.<br>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chat-input-area">
+                                <input type="text" id="ai-input" placeholder="질문을 입력하세요">
+                                <button id="ai-send-btn"><i class="fas fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- 가이드 시각화 영역 (고신뢰 DB 자료 노출) -->
+                        <div class="guide-display" id="guide-display">
+                            <div class="guide-placeholder">
+                                <i class="fas fa-search"></i>
+                                <p>질문을 입력하면<br>검증된 DB와 실시간 서치로 안내합니다</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KTX 열차 목록 화면 -->
+                <div id="ktx-list-screen" class="screen">
+                    <div class="nav-header">
+                        <button class="back-btn-list"><i class="fas fa-chevron-left"></i> 이전</button>
+                        <h2>열차 조회 결과</h2>
+                    </div>
+                    <div class="booking-flow">
+                        <div class="step">01 노선선택</div>
+                        <div class="step active">02 좌석선택</div>
+                        <div class="step">03 결제</div>
+                    </div>
+                    <div class="train-list">
+                        <div class="train-item" data-train="KTX 001">
+                            <div class="train-info">
+                                <span class="train-name">KTX 001</span>
+                                <span class="train-time">08:00 - 10:30</span>
+                            </div>
+                            <div class="seat-info">잔여 12석</div>
+                            <button class="select-train-btn">선택</button>
+                        </div>
+                        <div class="train-item" data-train="KTX 015">
+                            <div class="train-info">
+                                <span class="train-name">KTX 015</span>
+                                <span class="train-time">09:30 - 12:00</span>
+                            </div>
+                            <div class="seat-info">잔여 5석</div>
+                            <button class="select-train-btn">선택</button>
+                        </div>
+                        <div class="train-item" data-train="KTX 023">
+                            <div class="train-info">
+                                <span class="train-name">KTX 023</span>
+                                <span class="train-time">11:00 - 13:30</span>
+                            </div>
+                            <div class="seat-info">잔여 24석</div>
+                            <button class="select-train-btn">선택</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 좌석 선택 화면 -->
+                <div id="seat-screen" class="screen">
+                    <div class="nav-header">
+                        <button class="back-btn-seat"><i class="fas fa-chevron-left"></i> 이전</button>
+                        <h2>좌석 선택</h2>
+                    </div>
+                    <div class="seat-map-container">
+                        <div class="seat-legend">
+                            <span>
+                                <div class="legend-box available"></div> 선택가능
+                            </span>
+                            <span>
+                                <div class="legend-box occupied"></div> 예매완료
+                            </span>
+                            <span>
+                                <div class="legend-box selected"></div> 나의선택
+                            </span>
+                        </div>
+                        <div class="seat-grid" id="ktx-seat-grid">
+                            <!-- JS에서 좌석 생성 -->
+                        </div>
+                    </div>
+                    <div class="selection-summary">
+                        <div class="summary-text">선택된 좌석: <span id="selected-seat-num">없음</span></div>
+                        <button id="confirm-seat" class="action-btn" disabled>좌석 확정 및 결제</button>
+                    </div>
+                </div>
+
+                <!-- 결제 화면 -->
+                <div id="payment-screen" class="screen">
+                    <div class="nav-header">
+                        <button class="back-btn-payment"><i class="fas fa-chevron-left"></i> 이전</button>
+                        <h2>결제 수단 선택</h2>
+                    </div>
+                    <div class="payment-layout">
+                        <div class="payment-summary">
+                            <div class="summary-card">
+                                <h3>주문 내역</h3>
+                                <div class="summary-item">
+                                    <span id="pay-summary-title">KTX 서울-부산</span>
+                                    <strong id="pay-summary-amount">59,800원</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="method-grid">
+                            <div class="method-card active" data-method="신용카드">
+                                <div class="method-icon"><i class="far fa-credit-card"></i></div>
+                                <span>신용카드</span>
+                            </div>
+                            <div class="method-card" data-method="모바일 페이">
+                                <div class="method-icon"><i class="fas fa-mobile-alt"></i></div>
+                                <span>모바일 페이</span>
+                            </div>
+                            <div class="method-card" data-method="QR/바코드">
+                                <div class="method-icon"><i class="fas fa-qrcode"></i></div>
+                                <span>QR/바코드</span>
+                            </div>
+                            <div class="method-card" data-method="간편 송금">
+                                <div class="method-icon"><i class="fas fa-university"></i></div>
+                                <span>간편 송금</span>
+                            </div>
+                        </div>
+
+                        <button id="final-pay-btn" class="action-btn">결제 완료</button>
+                    </div>
+                </div>
+
+                <!-- 결제 완료 화면 -->
+                <div id="success-screen" class="screen">
+                    <div class="success-content">
+                        <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+                        <h1>예매가 완료되었습니다!</h1>
+                        <div class="ticket-card">
+                            <div class="ticket-row">
+                                <span id="res-label-1">서비스</span>
+                                <strong id="res-train">KTX 001</strong>
+                            </div>
+                            <div class="ticket-row">
+                                <span id="res-label-2">상세 내역</span>
+                                <strong id="res-seat">서울 -> 부산 (7A)</strong>
+                            </div>
+                            <div class="ticket-row">
+                                <span id="res-label-3">결제 정보</span>
+                                <strong id="res-date">2025.12.29 08:00</strong>
+                            </div>
+                            <div class="ticket-row">
+                                <span>결제 수단</span>
+                                <strong id="res-payment">신용카드</strong>
+                            </div>
+                        </div>
+                        <p>영수증 발송이 완료되었습니다.</p>
+                        <button id="finish-btn" class="action-btn">처음으로 돌아가기</button>
                     </div>
                 </div>
             </section>
 
-            <!-- 하단 네비게이션 바 -->
+            <!-- 하단 바 (내비게이션용) -->
             <footer class="bottom-bar">
-                <button class="nav-btn prev-btn">
-                    <i class="fas fa-arrow-left"></i>
-                    <span>이전</span>
-                </button>
-                <button class="nav-btn home-btn">
-                    <div class="home-icon-bg">
-                        <i class="fas fa-home"></i>
-                    </div>
-                    <span>홈으로</span>
-                </button>
-                <button class="nav-btn help-btn">
-                    <i class="fas fa-question-circle"></i>
-                    <span>도움말</span>
-                </button>
+                <div class="bottom-nav-btn home-btn">
+                    <i class="fas fa-home"></i>
+                    <span>홈</span>
+                </div>
             </footer>
         </main>
     </div>
-    <!-- AI 도우미 안내 팝업 -->
-    <div id="ai-modal" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal-icon"><i class="fas fa-exclamation-circle"></i></div>
-            <h3>시스템 안내</h3>
-            <p id="modal-message"></p>
-            <button class="modal-close-btn">확인</button>
-        </div>
-    </div>
-
     <script src="script.js"></script>
 </body>
 
